@@ -20,5 +20,16 @@ def test_rule_evaluator_missing_field():
 
     assert RuleEvaluator.evaluate(context, rule) is False
 
+def test_rule_evaluator_compound_and():
+    context = {"age": 25, "status": "premium"}
+    compound_rule = {
+        "condition": "AND",
+        "rules": [
+            {"field": "age", "operator": ">=", "value": 20},
+            {"field": "status", "operator": "==", "value": "premium"}
+        ]
+    }
+
+    assert RuleEvaluator.evaluate(context, compound_rule) is True
 
 
